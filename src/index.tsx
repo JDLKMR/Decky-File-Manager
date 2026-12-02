@@ -1,6 +1,6 @@
 import { ComponentType } from "react";
 import { definePlugin, routerHook } from "@decky/api";
-import { SteamIcon } from "./Icons";
+import { DocumentIcon } from "./Icons";
 import Content from "./PluginContent";
 import FileManagerPage from "./FileManagerPage";
 import TextEditor from "./TextEditor";
@@ -35,9 +35,9 @@ export default definePlugin(() => {
     .catch(() => undefined);
 
   return {
-    name: "Decky File Manager",
+    name: "File Manager",
     content: <Content />,
-    icon: <SteamIcon />,
+    icon: <DocumentIcon />,
     onDismount() {
       stopPolling();
       restoreFileDialog();

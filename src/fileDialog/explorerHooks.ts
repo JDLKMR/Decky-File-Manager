@@ -22,7 +22,7 @@ const wrap = (target: any, name: string, handler: (original: AnyFn, args: unknow
       const result = handler(bound, args);
       return result === false ? bound(...args) : result;
     } catch (e) {
-      console.warn(`Decky File Manager: ${name} hook failed, using the system file manager`, e);
+      console.warn(`File Manager: ${name} hook failed, using the system file manager`, e);
       return bound(...args);
     }
   };

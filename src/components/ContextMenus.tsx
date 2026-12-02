@@ -55,7 +55,7 @@ export function ItemMenu({
   );
 
   return (
-    <Menu label={`${t("menu.options")} : ${itemName}`}>
+    <Menu label={`${t("menu.options")}: ${itemName}`}>
       {item(actions.copy, <CopyIcon />, t("menu.copy"))}
       {clipboardHas ? item(actions.paste, <PasteIcon />, t("menu.paste")) : null}
       {item(actions.cut, <CutIcon />, t("menu.cut"))}

@@ -93,7 +93,7 @@ export function installFileDialogHook(): () => void {
     if (pickerOpen || !isGamepadUi()) return bound(options);
     return openPicker(options ?? {}).catch((error) => {
       if (error && typeof error === "object" && (error as { result?: number }).result === 52) throw error;
-      console.warn("Decky File Manager: file picker failed, using the system dialog", error);
+      console.warn("File Manager: file picker failed, using the system dialog", error);
       return bound(options);
     });
   };

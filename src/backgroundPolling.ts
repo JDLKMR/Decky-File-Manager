@@ -70,7 +70,7 @@ export function startBackgroundPolling(): () => void {
           try {
             return [operation, await pollOperation(operation, refreshDispatched)];
           } catch (e) {
-            console.warn("Decky File Manager: background poll failed", e);
+            console.warn("File Manager: background poll failed", e);
             return [operation, { keep: operation }];
           }
         }),

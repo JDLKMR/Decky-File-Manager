@@ -80,7 +80,7 @@ const patchMenuItems = (menuItems: unknown[], appid?: number, name?: string): bo
           insertItem(menuItems, finalAppid, finalName);
           forceMenuUpdate(menuItems);
         } catch (e) {
-          console.warn("Decky File Manager: failed to update library context menu after install check", e);
+          console.warn("File Manager: failed to update library context menu after install check", e);
         }
       }
     });
@@ -122,7 +122,7 @@ export default function patchLibraryContextMenu(): void {
   try {
     LibraryContextMenu = findLibraryContextMenu();
   } catch (e) {
-    console.warn("Decky File Manager: library context menu not found", e);
+    console.warn("File Manager: library context menu not found", e);
   }
   if (!LibraryContextMenu) {
     return;
@@ -153,7 +153,7 @@ export default function patchLibraryContextMenu(): void {
             const menuContext = getMenuAppContext(menuItems);
             scheduleMenuPatch(menuItems, componentContext.appid ?? menuContext.appid ?? fallbackAppid, componentContext.name ?? menuContext.name ?? ownerName());
           } catch (e) {
-            console.warn("Decky File Manager: failed to patch library context menu", e);
+            console.warn("File Manager: failed to patch library context menu", e);
           }
           return ret2;
         }));
@@ -168,7 +168,7 @@ export default function patchLibraryContextMenu(): void {
               scheduleMenuPatch(children, nextOwner?.appid ?? fallbackAppid ?? menuContext.appid, nextOwner?.name ?? menuContext.name);
             }
           } catch (e) {
-            console.warn("Decky File Manager: failed to refresh library context menu", e);
+            console.warn("File Manager: failed to refresh library context menu", e);
           }
           return shouldUpdate;
         }));
@@ -180,7 +180,7 @@ export default function patchLibraryContextMenu(): void {
         const menuContext = getMenuAppContext(children);
         scheduleMenuPatch(children, componentContext.appid ?? menuContext.appid, componentContext.name ?? menuContext.name ?? ownerName());
       } catch (e) {
-        console.warn("Decky File Manager: failed to update library context menu", e);
+        console.warn("File Manager: failed to update library context menu", e);
       }
     }
     return component;
