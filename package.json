@@ -1,11 +1,11 @@
 {
-  "name": "Decky File Manager",
-  "version": "2.2.0",
+  "name": "File Manager",
+  "version": "2.2.1",
   "description": "Better features for Decky",
   "type": "module",
   "scripts": {
     "build": "rollup -c",
-    "package": "pnpm run build && rm -f Decky-File-Manager.zip && rm -rf .tmp/Decky-File-Manager && mkdir -p .tmp/Decky-File-Manager && cp -r dist locales backend package.json plugin.json main.py LICENSE .tmp/Decky-File-Manager && cd .tmp && zip -r ../Decky-File-Manager.zip Decky-File-Manager && cd .. && rm -rf .tmp && echo 'Decky-File-Manager.zip criado com sucesso.'",
+    "package": "pnpm run build && rm -f File-Manager.zip && rm -rf .tmp/File-Manager && mkdir -p .tmp/File-Manager && cp -r dist locales backend package.json plugin.json main.py LICENSE .tmp/File-Manager && cd .tmp && zip -r ../File-Manager.zip File-Manager && cd .. && rm -rf .tmp && echo 'File-Manager.zip criado com sucesso.'",
     "watch": "rollup -c -w",
     "auto-package": "pnpm run build && chokidar \"src/**\" -c 'pnpm run package'",
     "test": "vitest run",
